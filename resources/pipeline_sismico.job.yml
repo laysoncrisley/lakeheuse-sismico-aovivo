@@ -1,6 +1,3 @@
-bundle:
-  name: lakehouse-sismico
-
 resources:
   jobs:
     pipeline_terremotos:
@@ -40,8 +37,3 @@ resources:
           depends_on: [{ task_key: silver_emsc }]
           notebook_task:
             notebook_path: ../src/04_gold.py
-
-targets:
-  dev:
-    mode: development
-    default: true
