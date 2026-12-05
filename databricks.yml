@@ -1,0 +1,29 @@
+# Declarative Automation Bundle (antigo Databricks Asset Bundle) do Lakehouse Sísmico.
+# Documentação: https://docs.databricks.com/dev-tools/bundles/
+bundle:
+  name: lakehouse_sismico
+
+include:
+  - resources/*.yml
+
+variables:
+  ano:
+    description: Ano dos terremotos a extrair na Bronze
+    default: "2025"
+  extrair:
+    description: "sim = chama a API; nao = usa só o que já está na landing (plano B)"
+    default: "sim"
+
+targets:
+  dev:
+    # Modo desenvolvimento: prefixa os recursos com [dev <usuário>] e pausa agendamentos.
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-d1b8d734-0931.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-d1b8d734-0931.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
